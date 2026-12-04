@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "sexmod",
+  "version": "${version}",
+  "name": "Sex Mod",
+  "description": "Подкрадывается к ближайшему игроку и спамит шифт. Включение: R.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.sexmod.SexModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
