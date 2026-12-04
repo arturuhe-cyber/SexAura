@@ -104,15 +104,15 @@ public class SexModClient implements ClientModInitializer {
         tickCounter++;
         keysHeld = true;
 
-        o.sprintKey.setPressed(false);
-
         if (horizDist > CLOSE_DIST) {
-            // подкрадываемся: идём вперёд и всё время в шифте
+            // идём к цели быстро, без шифта (бежим, если далеко)
             o.forwardKey.setPressed(true);
-            o.sneakKey.setPressed(true);
+            o.sneakKey.setPressed(false);
+            o.sprintKey.setPressed(horizDist > 3.0);
         } else {
-            // рядом — спамим шифт
+            // подошли вплотную — стоим и спамим шифт
             o.forwardKey.setPressed(false);
+            o.sprintKey.setPressed(false);
             o.sneakKey.setPressed(tickCounter % 2 == 0);
         }
 
@@ -125,6 +125,7 @@ public class SexModClient implements ClientModInitializer {
         keysHeld = false;
         GameOptions o = client.options;
         o.forwardKey.setPressed(false);
+        o.sprintKey.setPressed(false);
         o.sneakKey.setPressed(false);
         o.jumpKey.setPressed(false);
     }
